@@ -1,0 +1,29 @@
+{
+  "name": "GAS + Gemini Dev",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  
+  // Installs clasp, Gemini CLI, and GAS types on container creation
+  "onCreateCommand": "npm install -g @google/clasp@latest @google/gemini-cli@latest @types/google-apps-script",
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.formatOnSave": true,
+        "files.associations": {
+          "*.gs": "javascript"
+        },
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+      },
+      "extensions": [
+        "googlecloudtools.gemini-code-assist-plugin",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+
+  // Runs every time the container starts; helps with the login flow
+  "postCreateCommand": "echo 'Run \"clasp login --no-localhost\" to authenticate your Google account.'",
+
+  "remoteUser": "node"
+}
